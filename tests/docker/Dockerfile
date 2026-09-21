@@ -11,7 +11,7 @@ FROM archlinux:latest
 # machines building with --platform linux/amd64; a no-op on native amd64 CI).
 RUN echo "DisableSandbox" >> /etc/pacman.conf \
     && pacman -Syu --noconfirm archlinux-keyring \
-    && pacman -S --noconfirm --needed zsh git curl which
+    && pacman -S --noconfirm --needed zsh git curl which openssh
 
 RUN useradd -m -s /bin/bash tester
 USER tester

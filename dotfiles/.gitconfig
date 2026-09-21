@@ -1,6 +1,9 @@
 [user]
 	name = Kaijiro
-	email = ""
+	email = CONFIGURE_ME
+
+[include]
+	path = ~/.gitconfig.local
 
 [init]
 	defaultBranch = main

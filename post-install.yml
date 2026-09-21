@@ -44,6 +44,13 @@ scripts:
     interactive: false
     priority: 35
 
+  git-ssh-setup:
+    script: git-ssh-setup.sh
+    requires: [git]
+    description: "Interactive SSH key generation and Git identity setup (single or multi-identity)"
+    interactive: true
+    priority: 40
+
   # --- Profile-based scripts (no tool requirements) --------
 
   godots-install:

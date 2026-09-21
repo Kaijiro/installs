@@ -40,12 +40,18 @@ if [ -z "$HOSTS" ]; then
   exit 0
 fi
 
-# --- Prompt user to choose SSH identity ---
-CHOICE=$(echo "$HOSTS" | gum choose --height=10 --item.foreground="cyan" --cursor.foreground="green" --prompt="Choose SSH identity: ")
+HOST_COUNT=$(echo "$HOSTS" | grep -c .)
 
-if [ -z "$CHOICE" ]; then
-  echo -e "${RED}No choice made.${RESET}"
-  exit 1
+if [ "$HOST_COUNT" -eq 1 ]; then
+  # Single identity — no routing decision needed, auto-select silently
+  CHOICE="$HOSTS"
+else
+  # Multiple identities — prompt
+  CHOICE=$(echo "$HOSTS" | gum choose --height=10 --item.foreground="cyan" --cursor.foreground="green" --prompt="Choose SSH identity: ")
+  if [ -z "$CHOICE" ]; then
+    echo -e "${YELLOW}No choice made, skipping remote update.${RESET}"
+    exit 0
+  fi
 fi
 
 # --- Update remote URL ---

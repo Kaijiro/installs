@@ -258,7 +258,7 @@ grep -E '^[[:space:]]{4}script:' "$SANDBOX/post-install.yml" \
       chmod +x "$SANDBOX/post-install/$f"
     done
 expect_order "golden: real config (base + node, macOS)" \
-  "oh-my-zsh nvm-install spaceship-theme dotfiles-setup githooks-setup"
+  "oh-my-zsh nvm-install spaceship-theme dotfiles-setup githooks-setup git-ssh-setup"
 
 # =========================================================================
 
