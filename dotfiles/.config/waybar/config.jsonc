@@ -1,0 +1,49 @@
+// Waybar configuration — dual monitor, one bar per output.
+// Each bar only shows workspaces belonging to its own monitor
+// (all-outputs: false is the default, so workspace filtering is automatic).
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 6,
+    "margin-top": 6,
+    "margin-left": 12,
+    "margin-right": 12,
+
+    "modules-left":   ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right":  ["pulseaudio", "tray"],
+
+    "hyprland/workspaces": {
+      "format": "{id}",
+      "on-scroll-up":   "hyprctl dispatch workspace e+1",
+      "on-scroll-down": "hyprctl dispatch workspace e-1",
+      "all-outputs": false,
+      "active-only": false,
+      "persistent-workspaces": {}
+    },
+
+    "clock": {
+      "format": "{:%H:%M}",
+      "format-alt": "{:%A, %d %B %Y}",
+      "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "pulseaudio": {
+      "format": "{icon}  {volume}%",
+      "format-muted": "󰖁  muted",
+      "format-icons": {
+        "default": ["󰕿", "󰖀", "󰕾"]
+      },
+      "scroll-step": 5,
+      "on-click": "pavucontrol",
+      "tooltip": false
+    },
+
+    "tray": {
+      "spacing": 8,
+      "icon-size": 16
+    }
+  }
+]

@@ -1,0 +1,28 @@
+# Ghostty terminal configuration
+# Docs: ghostty.org/docs/config
+
+# --- Font ----------------------------------------------------------
+font-family            = FiraCode Nerd Font
+font-size              = 13
+font-feature           = +liga
+font-feature           = +calt
+
+# --- Appearance ----------------------------------------------------
+theme                  = catppuccin-mocha
+background-opacity     = 0.92
+window-decoration      = false   # Hyprland owns borders and rounding
+window-padding-x       = 12
+window-padding-y       = 10
+
+# --- Cursor --------------------------------------------------------
+cursor-style           = block
+cursor-style-blink     = false
+
+# --- Shell ---------------------------------------------------------
+shell-integration      = zsh
+shell-integration-features = cursor,sudo,title
+
+# --- Behaviour -----------------------------------------------------
+copy-on-select         = true
+focus-follows-mouse    = false
+quit-after-last-window-closed = true

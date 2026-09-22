@@ -1,0 +1,37 @@
+# Mako notification daemon configuration
+# Palette matches waybar and ghostty (dark neutral + blue accent)
+
+sort=-time
+layer=overlay
+anchor=bottom-right
+margin=12
+padding=12,16
+border-size=1
+border-radius=10
+default-timeout=5000
+ignore-timeout=0
+max-history=5
+
+background-color=#1e1e2e
+text-color=#cdd6f4
+border-color=#89b4fa
+progress-color=over #313244
+
+font=FiraCode Nerd Font 13
+width=340
+height=120
+icons=1
+icon-path=/usr/share/icons/Papirus-Dark
+max-icon-size=48
+
+[urgency=low]
+border-color=#6c7086
+default-timeout=3000
+
+[urgency=normal]
+border-color=#89b4fa
+
+[urgency=critical]
+border-color=#f38ba8
+background-color=#1e1e2e
+default-timeout=0

@@ -1,0 +1,114 @@
+/* Waybar stylesheet
+   Font: FiraCode Nerd Font (installed via base.pkg)
+   Palette: neutral dark with blue accent — swap --accent to rebrand.
+*/
+
+:root {
+  --bg:          rgba(20, 20, 30, 0.85);
+  --bg-alt:      rgba(30, 30, 45, 0.90);
+  --border:      rgba(255, 255, 255, 0.08);
+  --text:        #cdd6f4;
+  --text-dim:    #6c7086;
+  --accent:      #89b4fa;
+  --accent-alt:  #74c7ec;
+  --urgent:      #f38ba8;
+  --radius:      10px;
+  --font:        "FiraCode Nerd Font", monospace;
+  --font-size:   13px;
+}
+
+* {
+  font-family:    var(--font);
+  font-size:      var(--font-size);
+  min-height:     0;
+  border:         none;
+  border-radius:  0;
+  padding:        0;
+  margin:         0;
+}
+
+window#waybar {
+  background:    transparent;
+  color:         var(--text);
+}
+
+/* Floating pill shared by all three sections */
+.modules-left,
+.modules-center,
+.modules-right {
+  background:    var(--bg);
+  border:        1px solid var(--border);
+  border-radius: var(--radius);
+  padding:       0 8px;
+  margin-top:    0;
+}
+
+/* --- Workspaces -------------------------------------------------- */
+#workspaces {
+  padding: 0 2px;
+}
+
+#workspaces button {
+  color:         var(--text-dim);
+  background:    transparent;
+  border-radius: 6px;
+  padding:       2px 8px;
+  margin:        3px 2px;
+  transition:    all 0.15s ease;
+}
+
+#workspaces button:hover {
+  color:      var(--text);
+  background: var(--bg-alt);
+}
+
+#workspaces button.active {
+  color:      var(--accent);
+  background: rgba(137, 180, 250, 0.15);
+  font-weight: bold;
+}
+
+#workspaces button.urgent {
+  color:      var(--urgent);
+  background: rgba(243, 139, 168, 0.15);
+}
+
+/* workspace 4 tinted amber to signal "this one floats / gaming" */
+#workspaces button[id="4"] {
+  color: #fab387;
+}
+
+#workspaces button[id="4"].active {
+  color:      #fab387;
+  background: rgba(250, 179, 135, 0.15);
+}
+
+/* --- Clock ------------------------------------------------------- */
+#clock {
+  color:   var(--accent-alt);
+  padding: 0 12px;
+}
+
+/* --- Pulseaudio -------------------------------------------------- */
+#pulseaudio {
+  color:   var(--text);
+  padding: 0 10px;
+}
+
+#pulseaudio.muted {
+  color: var(--text-dim);
+}
+
+/* --- Tray -------------------------------------------------------- */
+#tray {
+  padding: 0 6px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  color: var(--urgent);
+}

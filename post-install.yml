@@ -80,3 +80,11 @@ scripts:
     description: "Configure pyenv shell integration"
     interactive: false
     priority: 15
+
+  hyprland-setup:
+    script: hyprland-setup.sh
+    profiles: [desktop]
+    description: "Mark the Hyprland monitor-setup wizard executable (dotfiles-setup symlinks the configs)"
+    interactive: false
+    os: linux
+    priority: 60

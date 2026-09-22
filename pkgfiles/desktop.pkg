@@ -1,0 +1,54 @@
+# ============================================================
+# Desktop Profile — Hyprland Wayland compositor stack
+# ============================================================
+# Format documented in base.pkg.
+#
+# macOS has no equivalent for any of these packages ("-" column).
+# Add a bar, launcher, terminal, and notification daemon once decided
+# (see tasks 6–9 in the session task list).
+
+# --- Core compositor -----------------------------------------------
+hyprland               -    pacman:hyprland
+xdg-portal-hyprland    -    pacman:xdg-desktop-portal-hyprland
+xdg-portal-gtk         -    pacman:xdg-desktop-portal-gtk
+qt5-wayland            -    pacman:qt5-wayland
+qt6-wayland            -    pacman:qt6-wayland
+polkit-kde-agent       -    pacman:polkit-kde-agent
+
+# --- Notifications -------------------------------------------------
+mako                   -    pacman:mako
+libnotify              -    pacman:libnotify
+
+# --- Idle + lock ---------------------------------------------------
+hypridle               -    pacman:hypridle
+hyprlock               -    pacman:hyprlock
+
+# --- Screenshots ---------------------------------------------------
+grim                   -    pacman:grim
+slurp                  -    pacman:slurp
+
+# --- Audio / brightness (keybinds) ---------------------------------
+pipewire               -    pacman:pipewire
+wireplumber            -    pacman:wireplumber
+brightnessctl          -    pacman:brightnessctl
+
+# --- Clipboard -----------------------------------------------------
+wl-clipboard           -    pacman:wl-clipboard
+cliphist               -    pacman:cliphist
+
+# --- Wallpaper -----------------------------------------------------
+swww                   -    aur:swww
+
+# --- Terminal ------------------------------------------------------
+ghostty                -    aur:ghostty-bin
+eza                    -    pacman:eza
+
+# --- Launcher ------------------------------------------------------
+fuzzel                 -    pacman:fuzzel
+
+# --- Bar -----------------------------------------------------------
+waybar                 -    pacman:waybar
+pavucontrol            -    pacman:pavucontrol
+
+# --- Setup utilities (first-boot wizard) ---------------------------
+zenity                 -    pacman:zenity

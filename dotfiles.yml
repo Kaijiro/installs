@@ -20,3 +20,55 @@ dotfiles:
   .zshrc:
     requires: [zsh]
     description: "Base ZSH configuration with oh-my-zsh and Spaceship theme, sources ~/.dotfiles/"
+
+  .config/hypr/hyprland.conf:
+    requires: [hyprland]
+    description: "Hyprland compositor main config (sources monitors, keybinds, rules)"
+
+  .config/hypr/monitors.conf:
+    requires: [hyprland]
+    description: "Monitor variables written by monitor-setup.sh; placeholder until first boot"
+
+  .config/hypr/keybinds.conf:
+    requires: [hyprland]
+    description: "Keybindings (populated once bar/launcher/terminal are decided)"
+
+  .config/hypr/rules.conf:
+    requires: [hyprland]
+    description: "Window rules: gaming fullscreen, float rules, dialog handling"
+
+  .config/hypr/scripts/monitor-setup.sh:
+    requires: [hyprland]
+    description: "First-boot monitor picker (zenity GUI, writes monitors.conf, self-disabling)"
+
+  .config/waybar/config.jsonc:
+    requires: [waybar]
+    description: "Waybar layout: workspaces (left), clock (center), volume + tray (right)"
+
+  .config/waybar/style.css:
+    requires: [waybar]
+    description: "Waybar stylesheet: floating pill sections, Catppuccin-adjacent dark palette"
+
+  .config/fuzzel/fuzzel.ini:
+    requires: [fuzzel]
+    description: "Fuzzel launcher: centered overlay, dark palette matching waybar, Super+Space keybind"
+
+  .config/ghostty/config:
+    requires: [ghostty]
+    description: "Ghostty terminal: FiraCode Nerd Font, catppuccin-mocha, no window decoration"
+
+  .config/mako/config:
+    requires: [mako]
+    description: "Mako notifications: bottom-right, 5s timeout, urgency-based border colors"
+
+  .config/hypr/hypridle.conf:
+    requires: [hypridle]
+    description: "hypridle: lock at 10 min, DPMS off at 15 min, suspend-aware"
+
+  .config/hypr/hyprlock.conf:
+    requires: [hyprlock]
+    description: "hyprlock: blurred screenshot background, clock + date overlay, password field"
+
+  .dotfiles/eza.zsh:
+    requires: [eza]
+    description: "eza aliases replacing ls/ll/la/lt with Nerd Font icons and git status"
