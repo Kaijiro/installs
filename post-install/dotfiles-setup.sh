@@ -132,7 +132,8 @@ while IFS= read -r line; do
       source_file="$DOTFILES_DIR/$dotfile_path"
       target_file="$HOME/$dotfile_path"
 
-      if [[ -f "$source_file" ]]; then
+      # Directories are linked as a whole (e.g. .config/nvim), so accept files and dirs.
+      if [[ -e "$source_file" ]]; then
         # Create parent directory if needed
         target_dir=$(dirname "$target_file")
         mkdir -p "$target_dir"

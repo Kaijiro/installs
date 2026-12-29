@@ -24,3 +24,7 @@ dotfiles:
   kaiji-conf/envs/env:
     requires: []
     description: "Environment loader — sources all *_rc files in ~/kaiji-conf/envs/"
+
+  .config/nvim:
+    requires: [neovim]
+    description: "LazyVim configuration (directory symlink; lazy-lock.json tracks plugin versions)"

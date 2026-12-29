@@ -46,7 +46,7 @@ The script will:
 ### Base (Always Installed)
 Essential tools for any setup:
 - git, jq, curl, wget, zsh
-- JetBrains Toolbox, Sublime Text, Postman, Docker
+- Sublime Text, Postman, Docker
 - Raycast, Stats, Vivaldi Browser, Deezer
 - FiraCode Nerd Font
 
@@ -218,7 +218,7 @@ package on each platform:
 ```
 # <tool-key>        <darwin-spec>            <arch-spec>
 git                 brew:git                 pacman:git
-jetbrains-toolbox   cask:jetbrains-toolbox   aur:jetbrains-toolbox
+sublime-text        cask:sublime-text        aur:sublime-text-4
 raycast             cask:raycast             -          # macOS-only: no Linux equivalent
 ```
 
