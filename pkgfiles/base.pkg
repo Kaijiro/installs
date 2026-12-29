@@ -40,5 +40,5 @@ stats                cask:stats                     -
 obsidian             cask:obsidian                  pacman:obsidian
 
 # --- Browsers & Media ------------------------------------------------------
-brave                cask:brave-browser             aur:brave-bin
+vivaldi              cask:vivaldi                   pacman:vivaldi
 deezer               cask:deezer                    aur:deezer

@@ -10,6 +10,7 @@ Automated, cross-platform setup for development environments on new computers us
 - **Version managers**: Automatic installation of nvm, uv, SDKMAN, Godots
 - **Dotfiles management**: Symlink-based dotfiles with conditional linking
 - **kaiji-conf loader**: Environment variable loader for API keys, symlinked as a dotfile (secrets stay local)
+- **Browser export/import**: Export Vivaldi speed dials and extensions, import on new OS
 - **Post-install automation**: Run scripts after tools are installed (with optional `os:` gating)
 - **Interactive UI**: Uses `gum` for beautiful CLI prompts
 
@@ -46,7 +47,7 @@ The script will:
 Essential tools for any setup:
 - git, jq, curl, wget, zsh
 - JetBrains Toolbox, Sublime Text, Postman, Docker
-- Raycast, Stats, Brave Browser, Deezer
+- Raycast, Stats, Vivaldi Browser, Deezer
 - FiraCode Nerd Font
 
 ### AWS
@@ -164,14 +165,39 @@ variables and API keys without committing secrets to git. It is symlinked to
 export OPENROUTER_API_KEY="sk-or-v1-your-real-key-here"
 ```
 
+### Vivaldi Browser Sync
+
+Scripts to export/import Vivaldi speed dials and extensions when switching OS.
+
+**On your old OS** (before switching):
+```bash
+./vivaldi-export.sh
+# Creates vivaldi-export.json with speed dials + extensions list
+# Review and commit the JSON file to this repo
+```
+
+**On your new OS** (after installing Vivaldi):
+```bash
+# Runs automatically via post-install (requires: [vivaldi]), or manually:
+./post-install/vivaldi-import.sh
+# Shows you what to install and how to restore speed dials
+# Reads vivaldi-export.json from the repo root (commit it there)
+
+The export captures:
+- Speed dial folders and their URLs
+- Installed extensions (excluding built-in Vivaldi components)
+- Bookmarks bar entries
+
 ## Project Structure
 
 ```
 .
 ├── bootstrap.sh              # Main installation script (OS detection + dispatch)
 ├── run-post-install.sh       # Post-install script runner
+├── vivaldi-export.sh         # Export Vivaldi speed dials + extensions to JSON
 ├── pkgfiles/                 # Cross-platform package definitions (*.pkg)
 ├── post-install/             # Post-installation scripts
+│   └── vivaldi-import.sh     # Import guide, runs after Vivaldi install
 ├── post-install.yml          # Post-install script configuration
 ├── dotfiles/                 # Dotfiles
 │   ├── .zshrc

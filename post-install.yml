@@ -51,6 +51,13 @@ scripts:
     interactive: true
     priority: 40
 
+  vivaldi-import:
+    script: vivaldi-import.sh
+    requires: [vivaldi]
+    description: "Show import guide for Vivaldi speed dials and extensions (from vivaldi-export.json)"
+    interactive: true
+    priority: 45
+
   # --- Profile-based scripts (no tool requirements) --------
 
   godots-install:
