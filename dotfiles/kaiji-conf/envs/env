@@ -1,0 +1,13 @@
+# Kaiji-conf environment loader
+# Sources all *_rc files in this directory in alphabetical order.
+# Copy this directory to ~/kaiji-conf/ and fill in your own values
+# in the *_rc files (see *.template files for examples).
+
+for rc in "$HOME"/kaiji-conf/envs/*_rc; do
+  [ -r "$rc" ] && source "$rc"
+done
+
+# Ensure a zero exit status even when no *_rc files exist: the unmatched
+# glob stays literal, the [ -r ] test above fails, and that non-zero status
+# would otherwise be reported by the calling shell.
+return 0 2>/dev/null || true

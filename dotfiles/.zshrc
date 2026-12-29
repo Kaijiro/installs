@@ -38,6 +38,13 @@ if [ -d "$HOME/.dotfiles" ]; then
   done
 fi
 
+# --- kaiji-conf Environment ---------------------------------
+
+# Load environment variables and API keys from kaiji-conf
+if [ -f "$HOME/kaiji-conf/envs/env" ]; then
+  source "$HOME/kaiji-conf/envs/env"
+fi
+
 # --- Local Customization ------------------------------------
 
 # Load local customizations if they exist (not tracked in git)

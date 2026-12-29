@@ -20,3 +20,7 @@ dotfiles:
   .zshrc:
     requires: [zsh]
     description: "Base ZSH configuration with oh-my-zsh and Spaceship theme, sources ~/.dotfiles/"
+
+  kaiji-conf/envs/env:
+    requires: []
+    description: "Environment loader — sources all *_rc files in ~/kaiji-conf/envs/"

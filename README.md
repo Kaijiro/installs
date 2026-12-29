@@ -9,6 +9,7 @@ Automated, cross-platform setup for development environments on new computers us
 - **Single source of truth**: `pkgfiles/*.pkg` map each tool to its per-OS package name
 - **Version managers**: Automatic installation of nvm, uv, SDKMAN, Godots
 - **Dotfiles management**: Symlink-based dotfiles with conditional linking
+- **kaiji-conf loader**: Environment variable loader for API keys, symlinked as a dotfile (secrets stay local)
 - **Post-install automation**: Run scripts after tools are installed (with optional `os:` gating)
 - **Interactive UI**: Uses `gum` for beautiful CLI prompts
 
@@ -114,6 +115,7 @@ The `.zshrc` dotfile automatically:
 - Loads Oh My Zsh with the Spaceship theme
 - Adds the `scripts/` directory to your PATH (via symlink resolution)
 - Sources all `.zsh` files from `~/.dotfiles/` for modular configs
+- Sources `~/kaiji-conf/envs/env` for environment variables and API keys
 
 #### Customization
 
@@ -142,6 +144,26 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 The post-install scripts automatically create these modular configs for version managers.
 
+### kaiji-conf (Environment Variables)
+
+The `dotfiles/kaiji-conf/envs/env` script provides a simple way to manage environment
+variables and API keys without committing secrets to git. It is symlinked to
+`~/kaiji-conf/envs/env` via the dotfiles mechanism.
+
+**Setup** (automatic via dotfiles):
+- Symlinked to `~/kaiji-conf/envs/env`
+- `.zshrc` sources it automatically
+
+**Usage**:
+1. Create your own `*_rc` files in `~/kaiji-conf/envs/` with your API keys
+2. The `env` loader automatically sources all `*_rc` files
+3. Your local `*_rc` files stay out of git (they're in `$HOME`, not the repo)
+
+**Example** (`~/kaiji-conf/envs/openrouter_rc`):
+```bash
+export OPENROUTER_API_KEY="sk-or-v1-your-real-key-here"
+```
+
 ## Project Structure
 
 ```
@@ -152,6 +174,10 @@ The post-install scripts automatically create these modular configs for version 
 ├── post-install/             # Post-installation scripts
 ├── post-install.yml          # Post-install script configuration
 ├── dotfiles/                 # Dotfiles
+│   ├── .zshrc
+│   └── kaiji-conf/
+│       └── envs/
+│           └── env           # Environment loader (sources ~/kaiji-conf/envs/*_rc)
 ├── dotfiles.yml              # Dotfiles metadata
 └── README.md
 ```
