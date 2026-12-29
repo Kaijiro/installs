@@ -6,17 +6,30 @@
 set -e
 
 OUTPUT_FILE="${1:-vivaldi-export.json}"
-VIVALDI_DIR="$HOME/.config/vivaldi/Default"
+# Arch (XDG) first, macOS second: the profile lives in one of these depending on the OS
+VIVALDI_CANDIDATES=(
+  "$HOME/.config/vivaldi/Default"
+  "$HOME/Library/Application Support/Vivaldi/Default"
+)
+VIVALDI_DIR=""
+for candidate in "${VIVALDI_CANDIDATES[@]}"; do
+  if [[ -d "$candidate" ]]; then
+    VIVALDI_DIR="$candidate"
+    break
+  fi
+done
 
 echo "📤 Exporting Vivaldi configuration..."
 echo "   Output: $OUTPUT_FILE"
 echo ""
 
-if [[ ! -d "$VIVALDI_DIR" ]]; then
-  echo "❌ Vivaldi config not found at $VIVALDI_DIR"
-  echo "   Is Vivaldi installed?"
+if [[ -z "$VIVALDI_DIR" ]]; then
+  echo "❌ Vivaldi profile not found in any of:"
+  printf '     %s\n' "${VIVALDI_CANDIDATES[@]}"
+  echo "   Is Vivaldi installed and has it been launched at least once?"
   exit 1
 fi
+echo "   Profile: $VIVALDI_DIR"
 
 # Check for required tools
 if ! command -v python3 &> /dev/null; then
@@ -25,12 +38,12 @@ if ! command -v python3 &> /dev/null; then
 fi
 
 # Export using Python for reliable JSON parsing
-OUTPUT_FILE="$OUTPUT_FILE" python3 << 'PYTHON_SCRIPT'
+OUTPUT_FILE="$OUTPUT_FILE" VIVALDI_DIR="$VIVALDI_DIR" python3 << 'PYTHON_SCRIPT'
 import json
 import os
 import sys
 
-vivaldi_dir = os.path.expanduser("~/.config/vivaldi/Default")
+vivaldi_dir = os.environ["VIVALDI_DIR"]
 output_file = os.environ.get("OUTPUT_FILE", "vivaldi-export.json")
 
 export_data = {
