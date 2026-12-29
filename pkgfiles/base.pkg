@@ -22,6 +22,7 @@ jq                   brew:jq                        pacman:jq
 wget                 brew:wget                      pacman:wget
 curl                 brew:curl                      pacman:curl
 zsh                  brew:zsh                       pacman:zsh
+eza                  brew:eza                       pacman:eza
 
 # --- Fonts -----------------------------------------------------------------
 fira-code-nerd-font  cask:font-fira-code-nerd-font  pacman:ttf-firacode-nerd

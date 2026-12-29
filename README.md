@@ -194,12 +194,14 @@ The export captures:
 .
 ├── bootstrap.sh              # Main installation script (OS detection + dispatch)
 ├── run-post-install.sh       # Post-install script runner
+├── create_archive.sh         # Backup credential files into a tar archive
 ├── vivaldi-export.sh         # Export Vivaldi speed dials + extensions to JSON
 ├── pkgfiles/                 # Cross-platform package definitions (*.pkg)
 ├── post-install/             # Post-installation scripts
 │   └── vivaldi-import.sh     # Import guide, runs after Vivaldi install
 ├── post-install.yml          # Post-install script configuration
 ├── dotfiles/                 # Dotfiles
+│   ├── .gitconfig
 │   ├── .zshrc
 │   └── kaiji-conf/
 │       └── envs/
