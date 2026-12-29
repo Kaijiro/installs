@@ -5,7 +5,7 @@ Automated, cross-platform setup for development environments on new computers us
 ## Features
 
 - **Cross-platform**: One package definition per tool, resolved to Homebrew (macOS) or pacman/AUR/flatpak (Arch) at install time
-- **Profile-based installation**: Select from modular profiles (aws, java, node, python, gamedev)
+- **Profile-based installation**: Select from modular profiles, one `pkgfiles/*.pkg` per profile
 - **Single source of truth**: `pkgfiles/*.pkg` map each tool to its per-OS package name
 - **Version managers**: Automatic installation of nvm, uv, SDKMAN, Godots
 - **Dotfiles management**: Symlink-based dotfiles with conditional linking
@@ -41,38 +41,9 @@ The script will:
 4. Install all tools from selected profiles via the platform's package manager
 5. Run post-install scripts (version managers, dotfiles, etc.)
 
-## Available Profiles
+## Profiles
 
-### Base (Always Installed)
-Essential tools for any setup:
-- git, jq, curl, wget, zsh
-- Sublime Text, Postman, Docker
-- Raycast, Stats, Vivaldi Browser, Deezer
-- FiraCode Nerd Font
-
-### AWS
-AWS cloud development tools:
-- AWS CLI v2
-- CloudFormation linter (cfn-lint)
-- aws-vault (secure credential storage)
-
-### Java
-Java/JVM development:
-- Maven, Gradle
-- SDKMAN (auto-installed for managing Java versions)
-
-### Node
-Node.js development:
-- nvm (auto-installed for managing Node.js versions)
-
-### Python
-Python development:
-- uv (fast package, project & version manager)
-
-### Gamedev
-Game development and creative tools:
-- Gimp, Blender, Audacity
-- Godots (auto-installed for managing Godot versions)
+The tools in each profile live in `pkgfiles/<profile>.pkg` (`base.pkg` is always installed). Read those files for the current list.
 
 ## Usage
 
@@ -159,11 +130,6 @@ variables and API keys without committing secrets to git. It is symlinked to
 1. Create your own `*_rc` files in `~/kaiji-conf/envs/` with your API keys
 2. The `env` loader automatically sources all `*_rc` files
 3. Your local `*_rc` files stay out of git (they're in `$HOME`, not the repo)
-
-**Example** (`~/kaiji-conf/envs/openrouter_rc`):
-```bash
-export OPENROUTER_API_KEY="sk-or-v1-your-real-key-here"
-```
 
 ### Vivaldi Browser Sync
 
